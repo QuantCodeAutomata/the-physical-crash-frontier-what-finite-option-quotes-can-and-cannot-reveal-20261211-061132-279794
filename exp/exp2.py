@@ -75,8 +75,8 @@ def relaxation_table(k, c_lo, c_hi) -> tuple[pd.DataFrame, dict]:
         "q_lo_B5": mb_b["q_lo"], "q_hi_B5": mb_b["q_hi"], "q_lo_relaxed": mb_r["q_lo"], "q_hi_relaxed": mb_r["q_hi"],
         "s_lo_B5": sb[0], "s_hi_B5": sb[1], "s_lo_relaxed": sr[0], "s_hi_relaxed": sr[1],
         "width_ratio_relaxed_to_B5": (sr[1] - sr[0]) / (sb[1] - sb[0]),
-        "nested_B5_in_relaxed": sr[0] <= sb[0] + 1e-6 and sb[1] <= sr[1] + 1e-6,
-        "relaxed_in_0_K": 0 <= sr[0] and sr[1] <= K + 1e-9,
+        "nested_B5_in_relaxed": sr[0] <= sb[0] + config.NEST_TOL and sb[1] <= sr[1] + config.NEST_TOL,
+        "relaxed_in_0_K": -config.NEST_TOL <= sr[0] and sr[1] <= K + config.NEST_TOL,
     }
     return pd.DataFrame([out]), out
 

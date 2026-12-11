@@ -18,7 +18,11 @@ def _grid(k: np.ndarray, K: float, B: float) -> np.ndarray:
     x = np.linspace(0.0, B, config.REG_GRID_N)
     blocked = np.concatenate([np.asarray(k, float), [K, 1.0]])
     keep = np.min(np.abs(x[:, None] - blocked[None, :]), axis=1) > config.REG_GRID_EPS
-    return x[keep]
+    # Points just outside every blocked neighbourhood: a payoff is affine between strikes, so these points let the
+    # discrete measure match quote bands that are only a few ticks wide.
+    near = np.concatenate([blocked - 2 * config.REG_GRID_EPS, blocked + 2 * config.REG_GRID_EPS])
+    near = near[(near > 0.0) & (near < B)]
+    return np.unique(np.concatenate([x[keep], near]))
 
 
 def regularity_margin(k, c_lo, c_hi, K: float = config.K_CRASH, B: float = config.SUPPORT_B) -> float:

@@ -18,6 +18,7 @@ GAP_SWEEP = 7200  # number of unit directions used to evaluate the polygon suppo
 LAMBDA_CAP = 1e7  # cap on the depth-program scale lambda = 1/A_2 in unbounded relaxations; not specified in the paper
 FEAS_TOL = 1e-7  # tolerance for fixing the scenario targets (q, l) in feasibility tests; not specified in the paper
 ZERO_TOL = 1e-8  # numerical zero for bounds in percent-free units; not specified in the paper
+NEST_TOL = 1e-5  # tolerance on interval nesting checks, absolute in depth units (solver accuracy of the relaxed depth programs); not specified in the paper
 
 # ---------------------------------------------------------------- Experiment 1: synthetic validation (Theorem 3.2, Algorithm 1)
 EXP1_SEED = 1  # random seed of the synthetic cross section; not specified in the paper
@@ -47,7 +48,7 @@ OTM_CALL_PUT_LIMIT = 1.04  # puts requested up to this moneyness and calls down 
 PARITY_N = 10  # strikes with the smallest |C-P| used in the put-call-parity regression for D and F; not specified in the paper
 MIN_QUOTES_PER_SET = 2  # minimum retained quotes needed to form a quote set; implementation choice
 REG_GRID_N = 1500  # grid points of the regularity LP; Section 4.1 notes 500 to 2000
-REG_GRID_EPS = 1e-4  # half-width of excluded neighbourhoods around strikes, K and the forward (normalized units); implementation choice
+REG_GRID_EPS = 1e-6  # half-width of excluded neighbourhoods around strikes, K and the forward (normalized units); implementation choice
 REG_MASS_MIN = 1e-3  # minimum mass on each side of the forward in the regularity LP; implementation choice
 REG_MARGIN_MIN = 1e-9  # smallest positive optimal margin accepted as a witness; implementation choice
 

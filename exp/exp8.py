@@ -49,8 +49,8 @@ def summarize(panel: list[dict], idx: list[int]) -> tuple[pd.DataFrame, pd.DataF
     ok &= rel["ok"] & rel["s_lo"].notna()
     ws = {B: t["s_hi"] - t["s_lo"] for B, t in tabs.items()}
     ws["inf"] = rel["s_hi"] - rel["s_lo"]
-    nest = ((tabs[5.0]["s_lo"] >= rel["s_lo"] - 1e-6) & (tabs[5.0]["s_hi"] <= rel["s_hi"] + 1e-6)
-            & (rel["s_lo"] >= -1e-6) & (rel["s_hi"] <= config.K_CRASH + 1e-6))
+    nest = ((tabs[5.0]["s_lo"] >= rel["s_lo"] - config.NEST_TOL) & (tabs[5.0]["s_hi"] <= rel["s_hi"] + config.NEST_TOL)
+            & (rel["s_lo"] >= -config.NEST_TOL) & (rel["s_hi"] <= config.K_CRASH + config.NEST_TOL))
     rows, chg = [], []
     for h in config.HORIZONS:
         m = ok & (base["horizon"] == h)

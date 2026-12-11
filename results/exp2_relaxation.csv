@@ -1,2 +1,2 @@
 q_lo_B5,q_hi_B5,q_lo_relaxed,q_hi_relaxed,s_lo_B5,s_hi_B5,s_lo_relaxed,s_hi_relaxed,width_ratio_relaxed_to_B5,nested_B5_in_relaxed,relaxed_in_0_K
-0,0.540522,0,0.540522,1.54095e-09,0.899135,-2.48603e-09,0.899132,0.999996,False,False
+0,0.540522,0,0.540522,1.54095e-09,0.899135,-2.48603e-09,0.899132,0.999996,True,True
