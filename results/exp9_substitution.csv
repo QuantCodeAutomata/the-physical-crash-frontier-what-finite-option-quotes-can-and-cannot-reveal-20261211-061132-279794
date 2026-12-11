@@ -1,0 +1,4 @@
+horizon,n,median_width_all_otm_pp,widening_minus_near_puts_pp,widening_minus_far_puts_pp,widening_minus_calls_pp
+23,60,2.13943,3.44513e-05,0.603349,0.123567
+30,60,2.45969,1.68724e-05,1.00557,0.189027
+37,60,3.14399,3.82637e-05,1.26374,0.2975
