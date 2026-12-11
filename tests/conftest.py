@@ -3,12 +3,10 @@
 import os
 
 import pytest
-from dotenv import load_dotenv
 
 from data.generate_synthetic import synthetic_cross_section
 from src.crash_program import CrashProgram
 
-load_dotenv()
 
 
 def pytest_configure(config):

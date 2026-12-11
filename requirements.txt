@@ -5,5 +5,4 @@ cvxpy
 clarabel
 matplotlib
 requests
-python-dotenv
 pytest

@@ -21,7 +21,6 @@ from zoneinfo import ZoneInfo
 import numpy as np
 import pandas as pd
 import requests
-from dotenv import load_dotenv
 
 from src import config
 
@@ -37,7 +36,6 @@ class DataError(RuntimeError):
 
 
 def _key(name: str) -> str:
-    load_dotenv()
     value = os.environ.get(name)
     if not value:
         raise DataError(f"{name} must be set in the environment")
