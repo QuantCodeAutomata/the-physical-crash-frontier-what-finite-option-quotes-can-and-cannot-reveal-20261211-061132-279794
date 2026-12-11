@@ -149,18 +149,24 @@ class CrashProgram:
         return {"cons": cons, "q": q, "l": l, "s": s}
 
     # ------------------------------------------------------------------ solve helper
-    def _solve(self, prob: cp.Problem):
-        try:
-            with warnings.catch_warnings():
-                warnings.filterwarnings("ignore", message="Solution may be inaccurate")
-                prob.solve(solver=config.SOLVER, tol_gap_abs=config.SOLVER_TOL, tol_gap_rel=config.SOLVER_TOL,
-                           tol_feas=config.SOLVER_TOL)
-        except cp.error.SolverError as exc:
-            raise SolverError(str(exc)) from exc
-        if prob.status == "optimal_inaccurate":
-            self.n_inaccurate += 1
-        elif prob.status not in ("optimal",):
-            raise SolverError(prob.status)
+    def _solve(self, prob: cp.Problem) -> None:
+        """Solve at the tightest tolerance in SOLVER_TOLS that Clarabel can certify; accuracy is recorded in n_inaccurate."""
+        last = "no attempt"
+        for tol in config.SOLVER_TOLS:
+            try:
+                with warnings.catch_warnings():
+                    warnings.filterwarnings("ignore", message="Solution may be inaccurate")
+                    prob.solve(solver=config.SOLVER, tol_gap_abs=tol, tol_gap_rel=tol, tol_feas=tol)
+            except cp.error.SolverError as exc:
+                last = str(exc)
+                continue
+            if prob.status == "optimal":
+                return
+            if prob.status == "optimal_inaccurate":
+                self.n_inaccurate += 1
+                return
+            last = prob.status
+        raise SolverError(last)
 
     # ------------------------------------------------------------------ joint (q, l) programs
     def _joint_problem(self):

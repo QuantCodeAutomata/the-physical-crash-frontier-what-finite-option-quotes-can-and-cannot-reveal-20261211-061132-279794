@@ -10,7 +10,7 @@ HORIZONS = (23, 30, 37)  # exact calendar-day horizons of the weekly cross secti
 
 # ---------------------------------------------------------------- solver / frontier algorithm (Algorithm 1)
 SOLVER = "CLARABEL"  # cvxpy conic solver; not specified in the paper
-SOLVER_TOL = 1e-8  # Clarabel feasibility/gap tolerance; not specified in the paper
+SOLVER_TOLS = (1e-8, 1e-7, 1e-6)  # Clarabel tolerances tried in order until a solution is certified; not specified in the paper
 GRID_START = 32  # initial number of support directions (uniform angles in rescaled coordinates); Section 4.2 figures use 32 to 128
 GRID_MAX = 128  # maximum number of directions after doubling; Section 4.2
 GAP_TOL = 0.01  # geometric tolerance, fraction of the put-pair scale; Section 4.2 (1 percent)

@@ -112,7 +112,33 @@ def bounds_table(panel: list[dict], K: float = config.K_CRASH, gamma: int = conf
     return cached_table(key, produce)
 
 
+def accepted_flag(bnd: pd.DataFrame) -> pd.Series:
+    """Numerical acceptance of a bounds row: all programs solved and q^- <= q^+ up to ZERO_TOL."""
+    return bnd["ok"] & bnd["q_hi"].notna() & (bnd["q_hi"] >= bnd["q_lo"] - config.ZERO_TOL)
+
+
+def matched_sections(bnd: pd.DataFrame, sets: tuple[str, ...] = config.QUOTE_SETS) -> list[int]:
+    """Indices of cross sections accepted under every quote set in `sets` (the matched sample)."""
+    acc = bnd.assign(acc=accepted_flag(bnd)).pivot(index="i", columns="set", values="acc")
+    return [int(i) for i in acc.index[acc[list(sets)].all(axis=1)]]
+
+
 def load_panel() -> list[dict]:
     """The normalized weekly SPX cross sections of the sample (raw quotes come from data/data_loader.py)."""
     raw = load_spx_quotes(config.SAMPLE_START, config.SAMPLE_END)
     return build_panel(raw)
+
+
+def robust_subsample(bnd: pd.DataFrame, per_horizon: int = config.ROBUST_PER_HORIZON,
+                     n_calm: int = config.ROBUST_N_CALM) -> list[int]:
+    """Calm and stressed robustness subsample (Section 4.3): per horizon, the `n_calm` accepted sections with the lowest
+    all-OTM probability upper bound and the `per_horizon - n_calm` with the highest (stress proxy; the paper does not state the rule)."""
+    a = bnd[(bnd["set"] == "all_otm") & accepted_flag(bnd)]
+    chosen: list[int] = []
+    for h in config.HORIZONS:
+        g = a[a["horizon"] == h].sort_values("q_hi")
+        n = min(per_horizon, len(g))
+        calm = g.head(min(n_calm, n))
+        stress = g.drop(calm.index).tail(n - len(calm))
+        chosen += [int(i) for i in pd.concat([calm, stress])["i"]]
+    return sorted(chosen)

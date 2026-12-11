@@ -1,0 +1,4 @@
+q0_pct,l_marginal_max_pct,l_joint_max_pct,decline_marginal_pct,decline_joint_pct,corner_feasible,interior_feasible,q0_in_marginal,l_in_marginal
+5.92789,0.228974,0.228682,13.8627,13.8577,False,True,True,True
+6.7741,0.228974,0.226919,13.3801,13.3498,False,True,True,True
+7.19721,0.228974,0.223345,13.1814,13.1032,False,True,True,True
