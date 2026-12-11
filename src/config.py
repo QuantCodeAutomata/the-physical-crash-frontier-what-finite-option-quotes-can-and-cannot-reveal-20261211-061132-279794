@@ -63,7 +63,7 @@ FIG1_DATES = ("2022-06-08",)  # 30-day market states with available option quote
 FIG1_DATES_PAPER = ("2015-08-26", "2019-12-04", "2020-03-25", "2022-06-08")  # market states of Figure 1
 SCENARIO_Q0 = 0.1853  # proposed crash probability of the 25 March 2020 scenario; Section 4.2
 EXP5_SCENARIO_DATE = "2022-06-08"  # date on which the scenario test is run with the available quotes; implementation choice
-EXP5_Q0_FRACTION = 0.8  # scenario probability as a fraction of the marginal upper bound when the paper's value is outside the bounds; implementation choice
+SCENARIO_FRACTIONS = (0.5, 0.8, 0.95)  # proposed probabilities as fractions of the marginal probability interval [q^-, q^+]; paper uses q_0 = 18.53 percent, which lies outside the available bounds
 
 # ---------------------------------------------------------------- Experiment 6: normalized support gaps (Figure 3)
 DIAG_DIRECTIONS = ((1.0, 1.0), (1.0, -1.0), (-1.0, 1.0), (-1.0, -1.0))  # prespecified directions (before 1/sqrt(2)); Section 4.2

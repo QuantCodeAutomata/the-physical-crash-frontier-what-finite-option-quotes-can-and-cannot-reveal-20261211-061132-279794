@@ -15,7 +15,6 @@ from src.panel import bounds_table, load_panel, program_for
 from src.quotes import quote_set
 from src.reporting import save_figure, save_table
 
-SCENARIO_FRACTIONS = (0.5, 0.8, 0.95)  # proposed probabilities as fractions of the marginal upper bound; implementation choice
 
 
 def find_section(panel: list[dict], date: str, horizon: int) -> int:
@@ -47,7 +46,7 @@ def scenario_tests(sec: dict, name: str = "all_otm") -> pd.DataFrame:
     wq, wl = pair["q_hi"] - pair["q_lo"], pair["l_hi"] - pair["l_lo"]
     K = config.K_CRASH
     rows = []
-    for f in SCENARIO_FRACTIONS:
+    for f in config.SCENARIO_FRACTIONS:
         q0 = m["q_lo"] + f * (m["q_hi"] - m["q_lo"])
         l_min, l_max = prog.l_range_at_q(q0)
         d_marg = m["l_hi"] / q0 + (1 - K)
