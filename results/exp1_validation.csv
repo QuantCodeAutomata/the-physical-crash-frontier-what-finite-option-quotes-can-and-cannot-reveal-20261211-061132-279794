@@ -1,0 +1,20 @@
+check,value,passed,detail
+marginal q_lo,0.03468062871923529,True,
+marginal q_hi,0.38864655480074783,True,
+marginal l_lo,0.008061433501769064,True,
+marginal l_hi,0.03329478596162125,True,l <= K q
+"witness (q*, l*) inside rectangle","(0.21321, 0.025049)",True,
+witness feasible with both targets fixed,0.0,True,
+"SOCP support minus grid-LP support, min over 16 directions (>= -1e-6)",9.047670859185786e-07,True,SOCP is an outer bound of any grid measure set
+"SOCP support minus grid-LP support, max over 16 directions",1.7664024110075616e-05,True,
+gap decreases under doubling,"[0.15485728092118217, 0.0486315620084041, 0.027813928423766954, 0.017020987623155848, 0.005109868382866756]",True,
+Algorithm 1 gap <= 1 percent,0.005109868382866756,True,n_dir=128
+P_in inside P_out (min support difference),-1.1931767321504694e-05,True,
+dense sweep: P_in <= H_Theta <= P_out,1.2532247821717135e-06,True,
+"depth interval in [0, K]","[0.0212, 0.3639]",True,
+witness depth inside depth interval,0.1174820689181636,True,
+conditional average decline range,"[0.1212, 0.4639]",True,(1 - K) + s
+conditional-depth interval at q0,"[0.0381, 0.1548]",True,
+interior points of P_in feasible with fixed targets,16,True,
+"rectangle corner (0.97 q_hi, l_hi) infeasible",0.1274482481480913,True,joint l_max at q=0.3770 is 0.02425 < marginal l_hi 0.03329
+each coordinate satisfies its marginal bound,"q=0.3770, l=0.03329",True,

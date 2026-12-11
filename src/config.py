@@ -33,13 +33,15 @@ EXP1_REF_GRID = 3000  # atoms of the brute-force reference LP over measures on a
 EXP2_GAMMAS = (0.5, 1.0, 1.5, 2.0, 3.0)  # relative risk aversions examined; task description
 EXP2_H_GRID = tuple(10.0 ** e for e in (2, 3, 4, 5, 6, 7, 8))  # large atom locations H; task description (10^2 to 10^8)
 EXP2_BASE_ATOMS = (0.35, 0.55, 0.72, 0.82, 0.93, 1.03, 1.12, 1.22, 1.45, 1.8)  # atoms of the base measure Q degree; implementation choice
-EXP2_BAND = 0.05  # relative half-width of the bid-ask bands around Q degree prices; implementation choice
-EXP2_STRIKES = (0.5, 0.65, 0.8, 0.88, 0.95, 1.0, 1.05, 1.1, 1.3, 1.6)  # retained normalized strikes; implementation choice
+EXP2_BAND = 0.25  # relative half-width of the bid-ask bands around Q degree prices; implementation choice
+EXP2_SEED = 2  # random seed of the Jensen check; not specified in the paper
+EXP2_STRIKES = (0.6, 0.8, 0.88, 0.95, 1.0, 1.05, 1.1, 1.2)  # retained normalized strikes; implementation choice
 
 # ---------------------------------------------------------------- SPX cross sections (Section 4.1)
 SAMPLE_START = "2022-03-09"  # first Wednesday with historical option quotes available from the data provider; paper: January 2013
 SAMPLE_END = "2023-08-30"  # last Wednesday of the paper sample (August 2023); Section 4.1
 DOWNLOAD_THREADS = 8  # concurrent REST requests; implementation choice
+N_PROCESSES = 3  # worker processes for per-section conic programs; implementation choice
 STRIKE_WINDOW = (0.35, 1.5)  # requested strike range relative to the SPY-implied index level; implementation choice
 OTM_CALL_PUT_LIMIT = 1.04  # puts requested up to this moneyness and calls down to its inverse (parity region); implementation choice
 PARITY_N = 10  # strikes with the smallest |C-P| used in the put-call-parity regression for D and F; not specified in the paper
