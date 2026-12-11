@@ -20,6 +20,7 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 
+from data.data_loader import load_spx_quotes
 from src import config
 from src.crash_program import CrashProgram, SolverError
 from src.quotes import prepare_cross_section, quote_set
@@ -86,3 +87,32 @@ def parallel_map(fn: Callable, items: list, processes: int = config.N_PROCESSES)
         return [fn(x) for x in items]
     with mp.get_context("fork").Pool(processes) as pool:
         return pool.map(fn, items, chunksize=1)
+
+
+_PANEL: list[dict] = []
+
+
+def _bounds_job(args: tuple) -> dict:
+    i, name, K, gamma, B, with_depth = args
+    sec = _PANEL[i]
+    return {"i": i, "obs_date": sec["obs_date"], "horizon": sec["horizon"], "set": name,
+            **set_bounds(sec, name, K, gamma, B, with_depth)}
+
+
+def bounds_table(panel: list[dict], K: float = config.K_CRASH, gamma: int = config.GAMMA, B: float = config.SUPPORT_B,
+                 sets: tuple[str, ...] = config.QUOTE_SETS, with_depth: bool = True, tag: str | None = None) -> pd.DataFrame:
+    """Marginal bounds and depth intervals of every cross section under every quote set (cached under /tmp)."""
+    def produce() -> pd.DataFrame:
+        global _PANEL
+        _PANEL = panel
+        jobs = [(i, s, K, gamma, B, with_depth) for i in range(len(panel)) for s in sets]
+        return pd.DataFrame(parallel_map(_bounds_job, jobs))
+
+    key = tag or f"bounds_K{K:.2f}_g{gamma}_B{B:g}_{'-'.join(sets)}_{int(with_depth)}_{len(panel)}"
+    return cached_table(key, produce)
+
+
+def load_panel() -> list[dict]:
+    """The normalized weekly SPX cross sections of the sample (raw quotes come from data/data_loader.py)."""
+    raw = load_spx_quotes(config.SAMPLE_START, config.SAMPLE_END)
+    return build_panel(raw)
